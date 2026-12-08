@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#00504E">
+<meta name="description" content="Практическая мастерская: подготовь одноминутное выступление о своём городе или проекте.">
+<title>Мастерская выступления · 1 минута</title>
+<style>
+:root{color-scheme:light;--teal:#00504E;--teal2:#0A6E6B;--coral:#EE4923;--bg:#F4F6F6;--paper:#fff;--ink:#203936;--muted:#617572;--line:#D8E4E1;--pale:#E5F2EF;--shadow:0 5px 18px rgba(0,80,78,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea{font:inherit}
+button{border:0;border-radius:11px;padding:12px 16px;background:var(--teal);color:white;font-weight:700;cursor:pointer;min-height:44px}
+button.secondary{background:var(--pale);color:var(--teal)}
+button.outline{background:white;color:var(--teal);border:1px solid var(--line)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid rgba(238,73,35,.35);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+header{background:var(--teal);color:white;padding:22px max(18px,calc((100% - 1100px)/2));}
+header .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#BFE0D9;font-weight:800}
+header h1{font-size:clamp(25px,4vw,36px);line-height:1.15;margin:5px 0}
+header p{margin:7px 0 0;color:#E0EFEC;max-width:760px}
+main{max-width:1100px;margin:20px auto;padding:0 16px 50px}
+.topbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.status{font-size:13px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:16px;align-items:start}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow);min-width:0}
+.card h2{font-size:20px;color:var(--teal);margin:0 0 5px}
+.intro{margin:0 0 16px;color:var(--muted);font-size:14px}
+.field{margin:14px 0}
+label{display:block;font-weight:750;color:var(--teal);margin-bottom:6px}
+.hint{font-size:13px;color:var(--muted);margin:0 0 7px}
+textarea,input[type=text]{width:100%;border:1px solid #C9D9D5;border-radius:11px;background:#FCFEFD;padding:12px;color:var(--ink);min-height:48px}
+textarea{min-height:88px;resize:vertical}
+textarea::placeholder,input::placeholder{color:#879895}
+.timehint{display:inline-flex;background:var(--pale);color:var(--teal);font-size:12px;font-weight:800;border-radius:999px;padding:4px 9px;margin-bottom:8px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.preview{background:#F8FBFA;border:1px solid var(--line);border-radius:12px;padding:14px;min-height:160px;white-space:pre-wrap;overflow-wrap:anywhere}
+.preview:empty:before{content:"Заполните четыре блока — здесь появится ваш черновик выступления.";color:#849491}
+.timer{font-size:clamp(42px,8vw,60px);font-weight:850;letter-spacing:.02em;color:var(--teal);font-variant-numeric:tabular-nums;text-align:center;margin:5px 0}
+.timer.warning{color:var(--coral)}
+.timer-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.progress{height:8px;background:#E7EEEC;border-radius:99px;overflow:hidden;margin:12px 0}
+.progress>div{height:100%;width:0;background:var(--teal2);transition:width .2s}
+.checklist{display:grid;gap:10px;margin-top:10px}
+.checkrow{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink)}
+.checkrow input{margin-top:4px;accent-color:var(--teal);width:18px;height:18px;flex:0 0 auto}
+.feedback textarea{min-height:68px}
+footer{color:var(--muted);font-size:12px;text-align:center;margin:20px 0 0}
+@media(max-width:760px){main{margin:12px auto;padding:0 12px 35px}.layout{grid-template-columns:1fr}.card{padding:15px}header{padding:18px 16px}.topbar{align-items:flex-start}}
+@media(max-width:380px){button{padding:11px 12px}.actions button{flex:1 1 100%}}
+@media print{body{background:#fff}header{background:#fff;color:var(--teal);padding:0 0 12px}header p,header .eyebrow{color:var(--muted)}main{max-width:none;margin:0;padding:0}.topbar,.timer-card,.actions,footer{display:none!important}.layout{display:block}.card{box-shadow:none;border:0;padding:8px 0;break-inside:avoid}.preview{min-height:0}.field textarea{min-height:55px;border:1px solid #aaa}.field{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Практический мастер-класс · школьники</div>
+  <h1>Моё выступление за 1 минуту</h1>
+  <p>Подготовь короткое и понятное выступление о своём городе или проекте. Заполни четыре блока, потренируйся и получи обратную связь.</p>
+</header>
+<main>
+  <div class="topbar">
+    <div class="status" id="saveStatus" role="status" aria-live="polite">Ответы сохраняются на этом устройстве автоматически.</div>
+    <div class="actions" style="margin:0">
+      <button class="secondary" id="printBtn" type="button">Сохранить памятку в PDF</button>
+      <button class="outline" id="resetBtn" type="button">Очистить ответы</button>
+    </div>
+  </div>
+  <div class="layout">
+    <section class="card" aria-labelledby="prepTitle">
+      <h2 id="prepTitle">Собери своё выступление</h2>
+      <p class="intro">Пиши коротко: ключевые слова и фразы. Не нужно сочинять и заучивать длинный текст.</p>
+      <div class="field">
+        <label for="topic">О чём твоё выступление?</label>
+        <input id="topic" type="text" maxlength="120" placeholder="Мой город / мой проект из игры">
+      </div>
+      <div class="field">
+        <span class="timehint">0–10 секунд</span>
+        <label for="hook">1. Крючок — привлеки внимание</label>
+        <p class="hint">Начни с вопроса, интересного факта, неожиданного сравнения или короткой истории.</p>
+        <textarea id="hook" maxlength="500" placeholder="Например: «Знаете ли вы, что…?»"></textarea>
+      </div>
+      <div class="field">
+        <span class="timehint">10–25 секунд</span>
+        <label for="core">2. Суть — объясни главную идею</label>
+        <p class="hint">Что это за город или проект? Что в нём самое главное?</p>
+        <textarea id="core" maxlength="700" placeholder="«Я хочу рассказать о… Главная идея нашего проекта…»"></textarea>
+      </div>
+      <div class="field">
+        <span class="timehint">25–45 секунд</span>
+        <label for="benefit">3. Польза — объясни, почему это важно</label>
+        <p class="hint">Кому это помогает, что меняет или почему может быть интересно другим?</p>
+        <textarea id="benefit" maxlength="700" placeholder="«Это важно, потому что…»"></textarea>
+      </div>
+      <div class="field">
+        <span class="timehint">45–60 секунд</span>
+        <label for="call">4. Призыв — предложи следующий шаг</label>
+        <p class="hint">Что ты предлагаешь слушателям: поддержать, посетить, попробовать, узнать больше?</p>
+        <textarea id="call" maxlength="500" placeholder="«Я предлагаю вам…»"></textarea>
+      </div>
+      <div class="actions">
+        <button id="previewBtn" type="button">Собрать черновик</button>
+        <button class="secondary" id="copyBtn" type="button">Скопировать текст</button>
+      </div>
+    </section>
+    <aside>
+      <section class="card timer-card">
+        <h2>Репетиция · 60 секунд</h2>
+        <p class="intro">Проговори выступление вслух. Не останавливайся из-за небольшой ошибки — продолжай мысль.</p>
+        <div class="timer" id="timer" aria-live="off">01:00</div>
+        <div class="progress" aria-hidden="true"><div id="timerProgress"></div></div>
+        <div class="timer-controls">
+          <button id="startTimer" type="button">Старт</button>
+          <button class="secondary" id="pauseTimer" type="button" disabled>Пауза</button>
+          <button class="outline" id="resetTimer" type="button">Сбросить</button>
+        </div>
+      </section>
+      <section class="card" style="margin-top:14px">
+        <h2>Мой черновик</h2>
+        <p class="intro">Проверь, что все четыре части связаны между собой.</p>
+        <div class="preview" id="speechPreview" aria-live="polite"></div>
+      </section>
+      <section class="card" style="margin-top:14px">
+        <h2>Лист обратной связи</h2>
+        <p class="intro">Попроси партнёра отметить, что получилось. Оцениваем выступление, а не человека.</p>
+        <div class="checklist" id="criteria">
+          <label class="checkrow"><input type="checkbox" data-check="hook"> <span>Крючок привлёк внимание.</span></label>
+          <label class="checkrow"><input type="checkbox" data-check="core"> <span>Главная идея была понятна.</span></label>
+          <label class="checkrow"><input type="checkbox" data-check="benefit"> <span>Я услышал(а), почему это важно.</span></label>
+          <label class="checkrow"><input type="checkbox" data-check="call"> <span>В конце прозвучал конкретный призыв.</span></label>
+          <label class="checkrow"><input type="checkbox" data-check="contact"> <span>Спикера было слышно, он смотрел на слушателей и не торопился.</span></label>
+        </div>
+        <div class="field feedback">
+          <label for="strength">Что получилось особенно хорошо?</label>
+          <textarea id="strength" maxlength="500" placeholder="Одна сильная сторона"></textarea>
+        </div>
+        <div class="field feedback">
+          <label for="improve">Что можно попробовать улучшить?</label>
+          <textarea id="improve" maxlength="500" placeholder="Один конкретный совет"></textarea>
+        </div>
+      </section>
+    </aside>
+  </div>
+  <footer>Проект сохраняется только в этом браузере на этом устройстве. Перед закрытием страницы дождись сообщения «Сохранено».</footer>
+</main>
+<script>
+'use strict';
+(() => {
+  const STORAGE_KEY = 'speaker_one_minute_workshop_v1';
+  const ids = ['topic','hook','core','benefit','call','strength','improve'];
+  const $ = id => document.getElementById(id);
+  const fields = Object.fromEntries(ids.map(id => [id, $(id)]));
+  const checks = [...document.querySelectorAll('[data-check]')];
+  const status = $('saveStatus');
+  const preview = $('speechPreview');
+  const timerEl = $('timer');
+  const progress = $('timerProgress');
+  let remaining = 60;
+  let timerId = null;
+  let running = false;
+
+  function readData() {
+    const data = {};
+    for (const id of ids) data[id] = fields[id].value;
+    data.checks = checks.map(c => ({id:c.dataset.check, checked:c.checked}));
+    return data;
+  }
+  function save() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(readData()));
+      status.textContent = 'Сохранено на этом устройстве.';
+    } catch (err) {
+      status.textContent = 'Автосохранение недоступно в этом режиме браузера. Используй печать в PDF.';
+    }
+  }
+  function restore() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      for (const id of ids) if (typeof data[id] === 'string') fields[id].value = data[id];
+      if (Array.isArray(data.checks)) {
+        for (const c of checks) {
+          const saved = data.checks.find(x => x && x.id === c.dataset.check);
+          c.checked = !!(saved && saved.checked);
+        }
+      }
+    } catch (err) {
+      status.textContent = 'Не удалось восстановить сохранённые ответы. Можно начать заново.';
+    }
+  }
+  function makeSpeech() {
+    const parts = [
+      ['Крючок', fields.hook.value],
+      ['Суть', fields.core.value],
+      ['Польза', fields.benefit.value],
+      ['Призыв', fields.call.value]
+    ].filter(item => item[1].trim());
+    return (fields.topic.value.trim() ? fields.topic.value.trim() + '\n\n' : '') +
+      parts.map(item => item[0] + ': ' + item[1].trim()).join('\n\n');
+  }
+  function updatePreview() { preview.textContent = makeSpeech(); }
+  function updateTimer() {
+    const mm = String(Math.floor(remaining / 60)).padStart(2,'0');
+    const ss = String(remaining % 60).padStart(2,'0');
+    timerEl.textContent = mm + ':' + ss;
+    timerEl.classList.toggle('warning', remaining <= 10);
+    progress.style.width = ((60 - remaining) / 60 * 100) + '%';
+  }
+  function stopTimer() {
+    if (timerId !== null) window.clearInterval(timerId);
+    timerId = null;
+    running = false;
+    $('startTimer').disabled = false;
+    $('pauseTimer').disabled = true;
+  }
+  function startTimer() {
+    if (running) return;
+    if (remaining <= 0) remaining = 60;
+    running = true;
+    $('startTimer').disabled = true;
+    $('pauseTimer').disabled = false;
+    timerId = window.setInterval(() => {
+      remaining = Math.max(0, remaining - 1);
+      updateTimer();
+      if (remaining === 0) stopTimer();
+    }, 1000);
+  }
+  function resetTimer() {
+    stopTimer();
+    remaining = 60;
+    updateTimer();
+  }
+  function resetAll() {
+    if (!window.confirm('Очистить все ответы и отметки на этом устройстве?')) return;
+    for (const id of ids) fields[id].value = '';
+    checks.forEach(c => c.checked = false);
+    try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+    updatePreview();
+    status.textContent = 'Ответы очищены.';
+    resetTimer();
+  }
+
+  for (const id of ids) {
+    fields[id].addEventListener('input', () => { updatePreview(); save(); });
+  }
+  checks.forEach(c => c.addEventListener('change', save));
+  $('previewBtn').addEventListener('click', updatePreview);
+  $('copyBtn').addEventListener('click', async () => {
+    const text = makeSpeech();
+    if (!text.trim()) { status.textContent = 'Сначала заполни хотя бы один блок выступления.'; return; }
+    try {
+      await navigator.clipboard.writeText(text);
+      status.textContent = 'Черновик скопирован.';
+    } catch (err) {
+      status.textContent = 'Копирование недоступно в этом браузере. Можно воспользоваться печатью в PDF.';
+    }
+  });
+  $('printBtn').addEventListener('click', () => { save(); window.print(); });
+  $('resetBtn').addEventListener('click', resetAll);
+  $('startTimer').addEventListener('click', startTimer);
+  $('pauseTimer').addEventListener('click', stopTimer);
+  $('resetTimer').addEventListener('click', resetTimer);
+
+  restore();
+  updatePreview();
+  updateTimer();
+  window.addEventListener('pagehide', save);
+})();
+</script>
+</body>
+</html>
